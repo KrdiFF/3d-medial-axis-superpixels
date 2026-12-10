@@ -1,0 +1,3 @@
+*.m   linguist-language=MATLAB
+*.mat binary
+*.pdf binary

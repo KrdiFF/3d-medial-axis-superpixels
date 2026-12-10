@@ -1,7 +1,12 @@
 clear;
 close all;
+addpath('src');
+if ~isfile(fullfile('data', 'images', 'viff.000.ppm'))
+    error(['Missing input images: put viff.000.ppm ... viff.035.ppm (Oxford ', ...
+           'Dinosaur sequence) in data/images/. See README.md.']);
+end
 
-s = load('mask.mat'); % On charge les masques fourni car pas assez de temps pour enregistrer les 36 masques perso
+s = load(fullfile('data', 'mask.mat')); % On charge les masques fourni car pas assez de temps pour enregistrer les 36 masques perso
 
 im_mask = s.im_mask; % Extraire le champ im_mask
 im_mask = ~im_mask; % Les masques sont inversés
@@ -18,16 +23,12 @@ nb_images = 36;
 
 % Chargement des images
 for i = 1:nb_images
-    if i < 11
-        nom = sprintf('images/viff.00%d.ppm', i-1);
-    else
-        nom = sprintf('images/viff.0%d.ppm', i-1);
-    end
+    nom = fullfile('data', 'images', sprintf('viff.%03d.ppm', i-1));
     im(:,:,:,i) = im2double(imread(nom)); % Conversion en double directement
 end
 
-load dino_Ps;
-pts = load('viff.xy');
+load(fullfile('data', 'dino_Ps.mat'));
+pts = load(fullfile('data', 'viff.xy'));
 
 % Reconstruction des points 3D
 X = []; % Contient les coordonnees des points en 3D

@@ -1,16 +1,17 @@
 clear;
 close all;
+addpath('src');
+if ~isfile(fullfile('data', 'images', 'viff.000.ppm'))
+    error(['Missing input images: put viff.000.ppm ... viff.035.ppm (Oxford ', ...
+           'Dinosaur sequence) in data/images/. See README.md.']);
+end
 
 % Nombre d'images utilisées
 nb_images = 36;
 
 % Chargement des images
 for i = 1:nb_images
-    if i < 11
-        nom = sprintf('images/viff.00%d.ppm', i-1);
-    else
-        nom = sprintf('images/viff.0%d.ppm', i-1);
-    end
+    nom = fullfile('data', 'images', sprintf('viff.%03d.ppm', i-1));
     im(:,:,:,i) = im2double(imread(nom)); % Conversion en double directement
 end
 
